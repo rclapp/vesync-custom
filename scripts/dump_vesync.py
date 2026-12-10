@@ -17,7 +17,6 @@ MAC addresses, tokens and the account e-mail are replaced with "<redacted>"
 in the output file. Read the file before you share it.
 """
 
-from __future__ import annotations
 
 import argparse
 import asyncio
@@ -84,6 +83,18 @@ async def run(name: str, output: str) -> int:
         return 2
 
     dump: dict[str, Any] = {"device_list": [], "humidifiers": {}}
+    try:
+        await _collect(email, password, name, dump)
+    finally:
+        # Save whatever was collected, even if a later call failed
+        with open(output, "w", encoding="utf-8") as f:
+            json.dump(dump, f, indent=2, default=str)
+        print(f"Wrote {output}")
+    return 0
+
+
+async def _collect(email: str, password: str, name: str, dump: dict[str, Any]) -> None:
+    """Fill `dump` from the VeSync cloud."""
     async with VeSync(email, password, redact=True) as manager:
         await manager.login()
         raw_list = await fetch_device_list(manager)
@@ -91,16 +102,16 @@ async def run(name: str, output: str) -> int:
         print(f"{len(raw_list)} devices on this account:")
         for dev in raw_list:
             print(
-                f"  {dev.get('deviceName')!r:32} type={dev.get('deviceType'):18} "
+                f"  {dev.get('deviceName')!r:32} type={dev.get('deviceType')!s:18} "
                 f"isOwner={dev.get('isOwner')} configModule={dev.get('configModule')}"
             )
 
         await manager.get_devices()
         name_re = re.compile(name, re.IGNORECASE)
-        known = {d.device_name for d in manager.devices}
+        known = {d.cid for d in manager.devices}
         for dev in raw_list:
             if name_re.search(dev.get("deviceName") or "") and (
-                dev.get("deviceName") not in known
+                dev.get("cid") not in known
             ):
                 print(
                     f"!! {dev.get('deviceName')!r} ({dev.get('deviceType')}) is not "
@@ -110,8 +121,16 @@ async def run(name: str, output: str) -> int:
         for hum in manager.devices.humidifiers:
             if not name_re.search(hum.device_name):
                 continue
-            raw = await hum.call_bypassv2_api("getHumidifierStatus")
-            await hum.update()
+            try:
+                raw = await hum.call_bypassv2_api("getHumidifierStatus")
+                await hum.update()
+            except Exception as err:  # noqa: BLE001 - keep going, record it
+                print(f"{hum.device_name!r}: request failed: {err!r}")
+                dump["humidifiers"][hum.device_name] = {
+                    "device_type": hum.device_type,
+                    "error": repr(err),
+                }
+                continue
             dump["humidifiers"][hum.device_name] = {
                 "device_type": hum.device_type,
                 "pyvesync_class": type(hum).__name__,
@@ -125,11 +144,6 @@ async def run(name: str, output: str) -> int:
                 f"api code={code} inner code={inner}, mode={hum.state.mode}, "
                 f"humidity={hum.state.humidity}, target={hum.state.auto_humidity}"
             )
-
-    with open(output, "w", encoding="utf-8") as f:
-        json.dump(dump, f, indent=2, default=str)
-    print(f"Wrote {output}")
-    return 0
 
 
 def main() -> None:
