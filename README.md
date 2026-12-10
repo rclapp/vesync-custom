@@ -94,7 +94,19 @@ Vendoring the library under the component was considered and rejected.
 pyvesync uses absolute `pyvesync.*` imports throughout, so vendoring means
 rewriting imports in about 40 files, which is more fragile than the pin.
 
-## Installing on Home Assistant OS
+## Installing with HACS
+
+1. In HACS: ⋮ → **Custom repositories** → URL
+   `https://github.com/rclapp/vesync-custom`, type **Integration** → Add.
+2. Open "VeSync (Superior Studio 450S)" in HACS → **Download**.
+3. Do steps 1–3 and 5–7 below. HACS replaces step 4 (copying files), but
+   remove the old fork's folder **before** downloading, because HACS writes
+   to the same `custom_components/vesync/` path.
+
+HACS tracks this repo's default branch, or the latest GitHub release once
+one exists. To remove it later, use HACS → ⋮ → Remove and restart.
+
+## Installing on Home Assistant OS (manual copy)
 
 1. **Take a full backup** (Settings → System → Backups).
 2. Remove the old `vlebourl/haext custom_vesync` fork: move
