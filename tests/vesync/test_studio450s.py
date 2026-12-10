@@ -29,6 +29,7 @@ from homeassistant.components.number import (
 )
 from homeassistant.const import ATTR_ENTITY_ID, TargetKey
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 
 from .common import ALL_DEVICES, mock_devices_response
 
@@ -162,3 +163,36 @@ async def test_device_list_state_wins(
     assert state.attributes[HumidifierEntityStateAttribute.HUMIDITY] == 55
     assert state.attributes[HumidifierEntityStateAttribute.CURRENT_HUMIDITY] == 47
     assert float(hass.states.get(ENTITY_MIST_LEVEL).state) == 20
+
+
+async def test_mist_level_refused_in_auto(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """In auto mode the 450S refuses a mist level, so HA says why up front."""
+    mock_devices_response(
+        aioclient_mock, DEVICE_NAME, details_override={"workMode": "autoPro"}
+    )
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert (
+        hass.states.get(ENTITY_HUMIDIFIER).attributes[
+            HumidifierEntityStateAttribute.MODE
+        ]
+        == MODE_AUTO
+    )
+
+    with pytest.raises(ServiceValidationError) as err:
+        await hass.services.async_call(
+            NUMBER_DOMAIN,
+            SERVICE_SET_VALUE,
+            {ATTR_ENTITY_ID: ENTITY_MIST_LEVEL, ATTR_VALUE: 20},
+            blocking=True,
+        )
+    assert err.value.translation_key == "mist_level_auto_mode"
+    assert not [
+        p
+        for p in _bypass_payloads(aioclient_mock)
+        if p.get("method") == "setVirtualLevel"
+    ]

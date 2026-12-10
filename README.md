@@ -13,13 +13,14 @@ Unique IDs match core, so switching back keeps entity IDs and history.
 
 - **HA core source:** tag `2026.12.1`
 - **pyvesync:** `jkriegshauser/pyvesync@f8f5ff3` (branch `feat/device-list-state`: PR #554 plus live state)
-- **Version:** `2026.12.1-studio.2`
+- **Version:** `2026.12.1-studio.3`
 
 ## Differences from core
 
 - `manifest.json`: pinned requirement, `version`, links.
 - The 450S's fan-only mode appears as HA humidifier mode `fan`, with a label and icon.
 - A warning is logged if the loaded pyvesync lacks 450S support.
+- In auto mode, setting the 450S's mist level gives a clear error instead of sending it: the device refuses it there.
 - Tests: a 450S fixture from the PR's real-device capture, plus `test_studio450s.py`.
 
 The Studio gets core's Superior-family entities:
@@ -32,8 +33,9 @@ The Studio gets core's Superior-family entities:
 
 1. Take a full backup.
 2. Remove any old `custom_components/vesync/` folder.
-3. Install with **HACS:** ⋮ → Custom repositories → `https://github.com/rclapp/vesync-custom`, type Integration → Download.
-   Or copy `custom_components/vesync/` into `/config/custom_components/` yourself.
+3. In the Home Assistant **Marketplace**, choose **Add a Git Repository**
+   and enter `https://github.com/rclapp/vesync-custom`. Or copy
+   `custom_components/vesync/` into `/config/custom_components/` yourself.
 4. Restart Home Assistant. On this first start, HA installs the pinned
    pyvesync from GitHub, so the host needs internet access.
 5. Add **VeSync** in Settings → Devices & services. Use the account that
@@ -47,7 +49,7 @@ support"*, the pinned requirement wasn't installed. Check for an
 ## Remove
 
 Once a pyvesync release with LEH-S451S support is pinned by HA core, remove
-it in HACS (or delete the folder) and restart. The core integration takes
+it from the Marketplace (or delete the folder) and restart. The core integration takes
 over the same config entry.
 
 ## Known gaps

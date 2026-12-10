@@ -15,12 +15,12 @@ from homeassistant.components.number import (
     NumberMode,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .common import is_humidifier
-from .const import VS_DEVICES, VS_DISCOVERY
+from .const import DOMAIN, VS_DEVICES, VS_DISCOVERY, VS_HUMIDIFIER_MODE_AUTO
 from .coordinator import VesyncConfigEntry, VeSyncDataCoordinator
 from .entity import VeSyncBaseEntity
 
@@ -142,6 +142,17 @@ class VeSyncNumberEntity(VeSyncBaseEntity[VeSyncHumidifier], NumberEntity):
     @override
     async def async_set_native_value(self, value: float) -> None:
         """Set new value."""
+        # vesync-custom: the Superior Studio 450S refuses a mist level in auto
+        # mode (device error 11022000), so say why before calling the API.
+        if (
+            self.entity_description.key == "mist_level"
+            and self.device.device_type.startswith("LEH-S451S")
+            and self.device.state.mode == VS_HUMIDIFIER_MODE_AUTO
+        ):
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="mist_level_auto_mode",
+            )
         if not await self.entity_description.set_value_fn(self.device, value):
             if self.device.last_response:
                 raise HomeAssistantError(self.device.last_response.message)
