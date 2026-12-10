@@ -17,10 +17,14 @@
   "config_flow": true,
   "connectivity": ["cloud"],
   "dhcp": [{ "hostname": "levoit-*" }],
-  "documentation": "https://www.home-assistant.io/integrations/vesync",
+  "documentation": "https://github.com/rclapp/vesync-custom",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/rclapp/vesync-custom/issues",
   "loggers": ["pyvesync"],
   "quality_scale": "bronze",
-  "requirements": ["pyvesync==3.5.1"]
+  "requirements": [
+    "pyvesync @ https://github.com/jkriegshauser/pyvesync/archive/962ee72cb2eab61092ff0db245591f0cd8a5d841.zip"
+  ],
+  "version": "2026.12.1-studio.1"
 }

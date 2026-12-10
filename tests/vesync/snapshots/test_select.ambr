@@ -534,6 +534,14 @@
     'state': 'dim',
   })
 # ---
+# name: test_select_state[Humidifier Studio 450S][devices]
+  list([
+  ])
+# ---
+# name: test_select_state[Humidifier Studio 450S][entities]
+  list([
+  ])
+# ---
 # name: test_select_state[Outlet][devices]
   list([
   ])

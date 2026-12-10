@@ -1,0 +1,113 @@
+{
+  "traceId": "0",
+  "code": 0,
+  "msg": "request success",
+  "module": null,
+  "stacktrace": null,
+  "result": {
+    "traceId": "0",
+    "code": 0,
+    "result": {
+      "powerSwitch": 1,
+      "humidity": 42,
+      "targetHumidity": 50,
+      "virtualLevel": 18,
+      "mistLevel": 1,
+      "workMode": "fan",
+      "waterLacksState": 0,
+      "waterTankLifted": 0,
+      "autoStopSwitch": 1,
+      "autoStopState": 0,
+      "screenSwitch": 1,
+      "screenState": 1,
+      "scheduleCount": 2,
+      "timerRemain": 0,
+      "totalWorkTime": 19800,
+      "supportCalibrationSensors": [
+        "humidity"
+      ],
+      "errorCodes": [],
+      "autoPreference": 5,
+      "childLockSwitch": 0,
+      "filterLifePercent": 96,
+      "workDuration": 20220,
+      "filterRemainDay": 729,
+      "resetFilterDate": 0,
+      "temperature": 690,
+      "waterShortageDryingSwitch": 0,
+      "dryingMode": {
+        "dryingLevel": 1,
+        "autoDryingSwitch": 1,
+        "dryingState": 0,
+        "dryingRemain": 0,
+        "dryingLevelInfo": [
+          {
+            "dryingLevel": 1,
+            "totalTimeSec": 12000
+          },
+          {
+            "dryingLevel": 2,
+            "totalTimeSec": 5400
+          },
+          {
+            "dryingLevel": 3,
+            "totalTimeSec": 3600
+          }
+        ]
+      },
+      "cleaningTotalTime": 1200,
+      "totalSteps": {},
+      "dirtyWater": 0,
+      "exceptionType": 0,
+      "sleepFanLevel": 1,
+      "maxFanLevel": 34,
+      "fanLevelNoise": [
+        {
+          "noiseId": 0,
+          "minLevel": 1,
+          "maxLevel": 10
+        },
+        {
+          "noiseId": 1,
+          "minLevel": 11,
+          "maxLevel": 20
+        },
+        {
+          "noiseId": 2,
+          "minLevel": 21,
+          "maxLevel": 30
+        },
+        {
+          "noiseId": 3,
+          "minLevel": 31,
+          "maxLevel": 34
+        }
+      ],
+      "totalSaveWater": 96,
+      "maintainRecords": {
+        "preCleanTime": 0,
+        "nextCleanTime": 0,
+        "preDryTime": 1791265783,
+        "nextDryTime": 1791870583
+      },
+      "afterDryLastHumidityTime": 1791306620,
+      "fanLevels": [
+        {
+          "fanLevelId": 1,
+          "minLevel": 1,
+          "maxLevel": 18
+        },
+        {
+          "fanLevelId": 2,
+          "minLevel": 19,
+          "maxLevel": 30
+        },
+        {
+          "fanLevelId": 3,
+          "minLevel": 31,
+          "maxLevel": 34
+        }
+      ]
+    }
+  }
+}

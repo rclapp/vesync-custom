@@ -59,6 +59,7 @@
         "state_attributes": {
           "mode": {
             "state": {
+              "fan": "mdi:fan",
               "humidity": "mdi:water-percent"
             }
           }

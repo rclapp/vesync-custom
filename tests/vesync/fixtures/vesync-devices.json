@@ -366,6 +366,22 @@
         "connectionStatus": "online",
         "uuid": "00000000-1111-2222-3333-888888888888",
         "configModule": "configModule"
+      },
+      {
+        "deviceRegion": "US",
+        "isOwner": true,
+        "deviceName": "Humidifier Studio 450S",
+        "deviceImg": "",
+        "cid": "studio450s",
+        "deviceStatus": "on",
+        "connectionStatus": "online",
+        "connectionType": "WiFi+BTOnboarding+BTNotify",
+        "deviceType": "LEH-S451S-WUS",
+        "type": "wifi-air",
+        "uuid": "00000000-1111-2222-3333-999999999999",
+        "configModule": "VS_WFON_AHM_LEH-E601S-WUS_US",
+        "macID": "00:10:f0:aa:bb:dd",
+        "subDeviceNo": null
       }
     ]
   }

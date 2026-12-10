@@ -28,6 +28,7 @@ VS_HUMIDIFIER_MODE_AUTO = "auto"
 VS_HUMIDIFIER_MODE_HUMIDITY = "humidity"
 VS_HUMIDIFIER_MODE_MANUAL = "manual"
 VS_HUMIDIFIER_MODE_SLEEP = "sleep"
+VS_HUMIDIFIER_MODE_FAN = "fan"  # fan only, Superior Studio 450S
 
 VS_FAN_MODE_AUTO = "auto"
 VS_FAN_MODE_SLEEP = "sleep"

@@ -94,6 +94,13 @@ DEVICE_FIXTURES: dict[str, list[tuple[str, str, str]]] = {
     "Humidifier Sprout": [
         ("post", "/cloud/v2/deviceManaged/bypassV2", "humidifier-sprout-detail.json")
     ],
+    "Humidifier Studio 450S": [
+        (
+            "post",
+            "/cloud/v2/deviceManaged/bypassV2",
+            "humidifier-studio450s-detail.json",
+        )
+    ],
     "CS158-AF Air Fryer Standby": [
         (
             "post",

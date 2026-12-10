@@ -103,6 +103,7 @@
         "state_attributes": {
           "mode": {
             "state": {
+              "fan": "Fan",
               "humidity": "Humidity"
             }
           }

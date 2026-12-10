@@ -3,6 +3,7 @@
 import logging
 
 from pyvesync import VeSync
+from pyvesync.device_map import get_device_config
 from pyvesync.utils.errors import (
     VeSyncAPIResponseError,
     VeSyncLoginError,
@@ -41,6 +42,15 @@ _LOGGER = logging.getLogger(__name__)
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up my integration."""
+
+    # vesync-custom: this copy exists only for the pinned pyvesync build that
+    # knows the Superior Studio 450S. Say so if a stock pyvesync is loaded.
+    if get_device_config("LEH-S451S-WUS") is None:
+        _LOGGER.warning(
+            "The installed pyvesync has no Superior Studio 450S support, so the "
+            "pinned requirement in this custom vesync integration was not "
+            "installed. Studio humidifiers will not be added"
+        )
 
     async_setup_services(hass)
 
