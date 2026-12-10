@@ -277,6 +277,9 @@
         "invalid_auth": {
             "message": "Invalid authentication"
         },
+        "mist_level_auto_mode": {
+            "message": "The mist level can't be set in auto mode. Switch to Fan or Normal mode first."
+        },
         "nightlight_command_failed": {
             "message": "Failed to control the night light"
         },

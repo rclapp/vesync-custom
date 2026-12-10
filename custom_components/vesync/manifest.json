@@ -26,5 +26,5 @@
   "requirements": [
     "pyvesync @ https://github.com/jkriegshauser/pyvesync/archive/f8f5ff3c9fd9a7420ef19438e0af0127c94dc7b1.zip"
   ],
-  "version": "2026.12.1-studio.2"
+  "version": "2026.12.1-studio.3"
 }

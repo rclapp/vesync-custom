@@ -277,6 +277,9 @@
     "invalid_auth": {
       "message": "[%key:common::config_flow::error::invalid_auth%]"
     },
+    "mist_level_auto_mode": {
+      "message": "The mist level can't be set in auto mode. Switch to Fan or Normal mode first."
+    },
     "nightlight_command_failed": {
       "message": "Failed to control the night light"
     },
