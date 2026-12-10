@@ -1,0 +1,5 @@
+# dumps from scripts/dump_vesync.py may hold device details
+*dump*.json
+__pycache__/
+*.pyc
+.venv/
