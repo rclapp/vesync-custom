@@ -30,7 +30,7 @@ from homeassistant.components.number import (
 from homeassistant.const import ATTR_ENTITY_ID, TargetKey
 from homeassistant.core import HomeAssistant
 
-from .common import mock_devices_response
+from .common import ALL_DEVICES, mock_devices_response
 
 DEVICE_NAME = "Humidifier Studio 450S"
 ENTITY_HUMIDIFIER = "humidifier.humidifier_studio_450s"
@@ -123,3 +123,42 @@ async def test_mist_level(hass: HomeAssistant, studio: AiohttpClientMocker) -> N
     sent = [p for p in _bypass_payloads(studio) if p.get("method") == "setVirtualLevel"]
     assert len(sent) == 1
     assert sent[0]["data"] == {"levelIdx": 0, "virtualLevel": 34, "levelType": "mist"}
+
+
+async def test_device_list_state_wins(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Live deviceProp values override the lagging getHumidifierStatus ones.
+
+    On a real 450S, getHumidifierStatus kept reporting autoPro after a change
+    to fan mode that the device and the VeSync app had already applied.
+    """
+    entry = next(
+        d for d in ALL_DEVICES["result"]["list"] if d["deviceName"] == DEVICE_NAME
+    )
+    # The status fixture says workMode fan, virtualLevel 18, targetHumidity 50
+    monkeypatch.setitem(
+        entry,
+        "deviceProp",
+        {
+            "powerSwitch": 1,
+            "workMode": "manual",
+            "virtualLevel": 20,
+            "targetHumidity": 55,
+            "humidity": 47,
+            "connectionStatus": "online",
+        },
+    )
+    mock_devices_response(aioclient_mock, DEVICE_NAME)
+    await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    state = hass.states.get(ENTITY_HUMIDIFIER)
+    assert state is not None
+    assert state.attributes[HumidifierEntityStateAttribute.MODE] == MODE_NORMAL
+    assert state.attributes[HumidifierEntityStateAttribute.HUMIDITY] == 55
+    assert state.attributes[HumidifierEntityStateAttribute.CURRENT_HUMIDITY] == 47
+    assert float(hass.states.get(ENTITY_MIST_LEVEL).state) == 20

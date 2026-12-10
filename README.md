@@ -12,8 +12,8 @@ Unique IDs match core, so switching back keeps entity IDs and history.
 ## Pins
 
 - **HA core source:** tag `2026.12.1`
-- **pyvesync:** `jkriegshauser/pyvesync@962ee72` (branch `feat/superior-studio-450s`)
-- **Version:** `2026.12.1-studio.1`
+- **pyvesync:** `jkriegshauser/pyvesync@f8f5ff3` (branch `feat/device-list-state`: PR #554 plus live state)
+- **Version:** `2026.12.1-studio.2`
 
 ## Differences from core
 
@@ -55,7 +55,7 @@ over the same config entry.
 - **LEH-S461S isn't recognised.** Only LEH-S451S-* is mapped; -WCA works through pyvesync's fallback.
 - **Fan mode still shows a target humidity**, but the device ignores it in that mode.
 - **The "Fan" label is English only.**
-- **State updates on core's normal polling interval.** I left it unchanged on purpose: the VeSync cloud rate-limits.
+- **Each update makes one extra API call.** The 450S's status call returns a lagging copy of its state, so the pinned branch also reads the account device list and uses its live values (mode, target humidity, mist level, power and others). The polling interval is core's, unchanged.
 
 ## Debugging
 
