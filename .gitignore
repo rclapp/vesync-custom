@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 .venv/
+# component zip built for manual install
+vesync-custom-component.zip
