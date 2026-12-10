@@ -3,7 +3,7 @@
 Run it on any machine with Python 3.13+ (it does not need Home Assistant):
 
     python -m venv .venv && . .venv/bin/activate
-    pip install "pyvesync @ https://github.com/jkriegshauser/pyvesync/archive/962ee72cb2eab61092ff0db245591f0cd8a5d841.zip"
+    pip install "pyvesync @ https://github.com/jkriegshauser/pyvesync/archive/f8f5ff3c9fd9a7420ef19438e0af0127c94dc7b1.zip"
     export VESYNC_EMAIL='you@example.com'
     read -rs VESYNC_PASSWORD && export VESYNC_PASSWORD   # not echoed, not in history
     python scripts/dump_vesync.py --name Studio --output studio-dump.json
